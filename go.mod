@@ -1,4 +1,4 @@
-module github.com/ai-1st/claude-certified-architect
+module github.com/Mitek99/claude-certified-architect
 
 go 1.24.2
 

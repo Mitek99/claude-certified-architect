@@ -10,8 +10,8 @@ toc: false
 
 Репозиторий и сайт открыты под **лицензией MIT**. Pull-реквесты, исправления и дополнительные вопросы приветствуются.
 
-- **Исходный код:** [github.com/ai-1st/claude-certified-architect](https://github.com/ai-1st/claude-certified-architect)
-- **Лицензия:** MIT — см. [`LICENSE`](https://github.com/ai-1st/claude-certified-architect/blob/main/LICENSE)
+- **Исходный код:** [github.com/Mitek99/claude-certified-architect](https://github.com/Mitek99/claude-certified-architect)
+- **Лицензия:** MIT — см. [`LICENSE`](https://github.com/Mitek99/claude-certified-architect/blob/main/LICENSE)
 - **Статус:** Неофициально. Не связано с Anthropic и не одобрено Anthropic.
 
 ## Автор

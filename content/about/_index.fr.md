@@ -10,8 +10,8 @@ Un dépôt d'entraînement pour l'examen **Claude Certified Architect — Founda
 
 Le dépôt et le site sont open source sous **licence MIT**. Les pull requests, corrections et questions supplémentaires sont bienvenues.
 
-- **Source :** [github.com/ai-1st/claude-certified-architect](https://github.com/ai-1st/claude-certified-architect)
-- **Licence :** MIT — voir [`LICENSE`](https://github.com/ai-1st/claude-certified-architect/blob/main/LICENSE)
+- **Source :** [github.com/Mitek99/claude-certified-architect](https://github.com/Mitek99/claude-certified-architect)
+- **Licence :** MIT — voir [`LICENSE`](https://github.com/Mitek99/claude-certified-architect/blob/main/LICENSE)
 - **Statut :** Non officiel. Non affilié à Anthropic et non approuvé par Anthropic.
 
 ## Auteur

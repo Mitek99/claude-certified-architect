@@ -44,7 +44,7 @@ Domain weights on the real exam: **D1 27% · D2 18% · D3 20% · D4 20% · D5 15
 ## Quick start (mock exam)
 
 ```bash
-git clone https://github.com/ai-1st/claude-certified-architect.git
+git clone https://github.com/Mitek99/claude-certified-architect.git
 cd claude-certified-architect
 claude            # or open the folder in Cursor / Claude Code
 # then say:  Start a mock exam.

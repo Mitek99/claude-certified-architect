@@ -10,8 +10,8 @@ Un repositorio de práctica para el examen **Claude Certified Architect — Foun
 
 El repositorio y el sitio son de código abierto bajo la **Licencia MIT**. Las pull requests, correcciones y preguntas adicionales son bienvenidas.
 
-- **Fuente:** [github.com/ai-1st/claude-certified-architect](https://github.com/ai-1st/claude-certified-architect)
-- **Licencia:** MIT — consulta [`LICENSE`](https://github.com/ai-1st/claude-certified-architect/blob/main/LICENSE)
+- **Fuente:** [github.com/Mitek99/claude-certified-architect](https://github.com/Mitek99/claude-certified-architect)
+- **Licencia:** MIT — consulta [`LICENSE`](https://github.com/Mitek99/claude-certified-architect/blob/main/LICENSE)
 - **Estado:** No oficial. No está afiliado ni avalado por Anthropic.
 
 ## Autor

@@ -10,8 +10,8 @@ A practice repo for the **Claude Certified Architect — Foundations (CCA-F)** e
 
 The repo and site are open source under the **MIT License**. Pull requests, corrections, and additional questions are welcome.
 
-- **Source:** [github.com/ai-1st/claude-certified-architect](https://github.com/ai-1st/claude-certified-architect)
-- **License:** MIT — see [`LICENSE`](https://github.com/ai-1st/claude-certified-architect/blob/main/LICENSE)
+- **Source:** [github.com/Mitek99/claude-certified-architect](https://github.com/Mitek99/claude-certified-architect)
+- **License:** MIT — see [`LICENSE`](https://github.com/Mitek99/claude-certified-architect/blob/main/LICENSE)
 - **Status:** Unofficial. Not affiliated with or endorsed by Anthropic.
 
 ## Author

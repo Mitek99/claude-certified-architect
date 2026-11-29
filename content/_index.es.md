@@ -21,7 +21,7 @@ toc: false
 
 {{< hextra/hero-button text="Empieza con las 12 secciones de estudio" link="docs" >}}
 &nbsp;
-{{< hextra/hero-button text="Ver en GitHub" link="https://github.com/ai-1st/claude-certified-architect" style="background: linear-gradient(90deg, #555 0%, #333 100%);" >}}
+{{< hextra/hero-button text="Ver en GitHub" link="https://github.com/Mitek99/claude-certified-architect" style="background: linear-gradient(90deg, #555 0%, #333 100%);" >}}
 
 <div class="hx:mt-8 hx:flex hx:flex-wrap hx:items-center hx:justify-center hx:gap-2">
   <span class="hx:text-sm hx:font-semibold hx:opacity-70 hx:mr-2">Lee esta guía en:</span>
@@ -66,7 +66,7 @@ El repositorio contiene dos cosas:
 ## Inicio rápido
 
 ```bash
-git clone https://github.com/ai-1st/claude-certified-architect.git
+git clone https://github.com/Mitek99/claude-certified-architect.git
 cd claude-certified-architect
 claude            # or open the folder in Cursor / Claude Code
 # then say:  Start a mock exam.
