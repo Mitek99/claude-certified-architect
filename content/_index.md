@@ -31,6 +31,8 @@ toc: false
   <a href="/ru/" class="hx:inline-flex hx:items-center hx:px-4 hx:py-1.5 hx:rounded-full hx:border hx:border-gray-300 hx:dark:border-neutral-700 hx:text-current hx:no-underline hx:transition hx:hover:bg-gray-100 hx:dark:hover:bg-neutral-800">Русский</a>
 </div>
 
+{{< waitlist-cta placement="home" >}}
+
 <div class="hx:mt-6"></div>
 
 ## What this repo is

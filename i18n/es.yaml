@@ -7,3 +7,21 @@ copyright: >
 
 studySections: "Secciones de estudio"
 about: "Acerca de"
+
+# Lista de espera (layouts/_partials/waitlist-cta.html).
+waitlistBadge: "Próximamente"
+waitlistTitle: "Examen de práctica completo y cronometrado"
+waitlistBody: "60 preguntas basadas en escenarios en 120 minutos, tomadas de 4 de los 6 escenarios oficiales y ponderadas por dominio como en el examen real. Recibe tu puntuación, una explicación de cada respuesta y la lista de temas que debes repasar."
+waitlistPriceNote: "pago único"
+waitlistButton: "Obtenerlo por {{ .Price }}"
+waitlistRevealTitle: "¡Gracias! Todavía no está disponible."
+waitlistRevealBody: "Seguimos preparando el examen cronometrado, así que no se te cobrará nada. Únete a la lista de espera y te avisaremos por correo en cuanto esté disponible."
+waitlistEmailLabel: "Correo electrónico"
+waitlistEmailPlaceholder: "tu@ejemplo.com"
+waitlistSubmit: "Unirme a la lista de espera"
+waitlistSubmitting: "Enviando…"
+waitlistPrivacy: "Solo te escribiremos sobre el examen de práctica. Puedes darte de baja cuando quieras."
+waitlistInvalid: "Introduce un correo electrónico válido."
+waitlistError: "Algo salió mal. Inténtalo de nuevo."
+waitlistThanksTitle: "Ya estás en la lista."
+waitlistThanks: "Te escribiremos cuando abra el examen cronometrado. Revisa tu bandeja de entrada: puede que te pidamos confirmar tu dirección."

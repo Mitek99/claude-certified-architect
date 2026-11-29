@@ -8,3 +8,21 @@ copyright: >
 
 studySections: "Sections d'étude"
 about: "À propos"
+
+# Liste d'attente (layouts/_partials/waitlist-cta.html).
+waitlistBadge: "Bientôt disponible"
+waitlistTitle: "Examen blanc complet et chronométré"
+waitlistBody: "60 questions fondées sur des scénarios en 120 minutes, tirées de 4 des 6 scénarios officiels et pondérées par domaine comme le vrai examen. Obtenez votre score, une explication pour chaque réponse et la liste des sujets à revoir."
+waitlistPriceNote: "paiement unique"
+waitlistButton: "L'obtenir pour {{ .Price }}"
+waitlistRevealTitle: "Merci ! Ce n'est pas encore ouvert."
+waitlistRevealBody: "Nous finalisons l'examen chronométré, vous ne serez donc pas débité. Inscrivez-vous sur la liste d'attente et nous vous écrirons dès son ouverture."
+waitlistEmailLabel: "Adresse e-mail"
+waitlistEmailPlaceholder: "vous@exemple.com"
+waitlistSubmit: "Rejoindre la liste d'attente"
+waitlistSubmitting: "Envoi…"
+waitlistPrivacy: "Nous vous écrirons uniquement au sujet de l'examen blanc. Désinscription possible à tout moment."
+waitlistInvalid: "Veuillez saisir une adresse e-mail valide."
+waitlistError: "Une erreur s'est produite. Veuillez réessayer."
+waitlistThanksTitle: "Vous êtes inscrit."
+waitlistThanks: "Nous vous écrirons à l'ouverture de l'examen chronométré. Vérifiez votre boîte de réception : il vous faudra peut-être confirmer votre adresse."

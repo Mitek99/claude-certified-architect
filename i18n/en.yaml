@@ -7,3 +7,21 @@ copyright: >
   © 2026 Dmitry Degtyarev · MIT License · Unofficial · Not affiliated with Anthropic ·
   [linkedin.com/in/mitek](https://linkedin.com/in/mitek) ·
   [GitHub](https://github.com/ai-1st/claude-certified-architect)
+
+# Waitlist demand test (layouts/_partials/waitlist-cta.html).
+waitlistBadge: "Coming soon"
+waitlistTitle: "Timed full mock exam"
+waitlistBody: "60 scenario-based questions in 120 minutes, drawn from 4 of the 6 official scenarios and weighted by domain like the real exam. Get your score, an explanation for every answer, and a list of the topics to re-read."
+waitlistPriceNote: "one-time"
+waitlistButton: "Get it for {{ .Price }}"
+waitlistRevealTitle: "Thanks! It isn't open yet."
+waitlistRevealBody: "We're still building the timed mock exam, so you won't be charged anything. Join the waiting list and we'll email you as soon as it opens."
+waitlistEmailLabel: "Email address"
+waitlistEmailPlaceholder: "you@example.com"
+waitlistSubmit: "Join the waiting list"
+waitlistSubmitting: "Joining…"
+waitlistPrivacy: "We'll only email you about the mock exam. Unsubscribe any time."
+waitlistInvalid: "Please enter a valid email address."
+waitlistError: "Something went wrong. Please try again."
+waitlistThanksTitle: "You're on the list."
+waitlistThanks: "We'll email you when the timed mock exam opens. Check your inbox: you may be asked to confirm your address."

@@ -1,0 +1,136 @@
+{{/* Fake-door demand test for a paid timed mock exam.
+
+     Flow: offer card with price -> click "Get it for $5" -> reveal that it
+     is not open yet -> email form posts to a Kit (kit.com) form -> thanks.
+
+     Each step fires an Umami event so the funnel shows up in Umami:
+       waitlist-cta-view   card scrolled into view (once per page load)
+       waitlist-cta-click  price button clicked
+       waitlist-submit     email sent to Kit
+     All events carry `placement` (home | docs) and `lang`.
+
+     Config lives in hugo.yaml under params.waitlist. With no
+     kitFormAction set, production builds render nothing; local builds
+     render the card and fake a successful submit so it can be tested.
+
+     Usage: partial "waitlist-cta.html" (dict "page" . "placement" "docs") */}}
+
+{{- $cfg := site.Params.waitlist | default dict -}}
+{{- $action := $cfg.kitFormAction | default "" -}}
+{{- $enabled := $cfg.enable | default false -}}
+{{- $show := and $enabled (or $action (not hugo.IsProduction)) -}}
+
+{{- if $show -}}
+{{- $placement := .placement | default "unknown" -}}
+{{- $lang := site.Language.Lang -}}
+{{- $price := $cfg.price | default "$5" -}}
+
+<section class="wl-card not-prose" data-wl data-wl-placement="{{ $placement }}" data-wl-lang="{{ $lang }}"{{ with $action }} data-wl-action="{{ . }}"{{ end }} aria-labelledby="wl-title">
+  <div class="wl-step" data-wl-step="offer">
+    <div class="wl-head">
+      <span class="wl-badge">{{ T "waitlistBadge" }}</span>
+      <span class="wl-price">{{ $price }} <small>{{ T "waitlistPriceNote" }}</small></span>
+    </div>
+    <h2 id="wl-title" class="wl-title">{{ T "waitlistTitle" }}</h2>
+    <p class="wl-body">{{ T "waitlistBody" }}</p>
+    <button type="button" class="wl-btn" data-wl-buy
+      data-umami-event="waitlist-cta-click"
+      data-umami-event-placement="{{ $placement }}"
+      data-umami-event-lang="{{ $lang }}">{{ T "waitlistButton" (dict "Price" $price) }}</button>
+  </div>
+
+  <div class="wl-step" data-wl-step="reveal" hidden>
+    <h2 class="wl-title" tabindex="-1">{{ T "waitlistRevealTitle" }}</h2>
+    <p class="wl-body">{{ T "waitlistRevealBody" }}</p>
+    <form class="wl-form" data-wl-form{{ with $action }} action="{{ . }}"{{ end }} method="post" novalidate>
+      <label class="wl-label" for="wl-email-{{ $placement }}">{{ T "waitlistEmailLabel" }}</label>
+      <div class="wl-row">
+        <input class="wl-input" id="wl-email-{{ $placement }}" type="email" name="email_address" required autocomplete="email" placeholder="{{ T "waitlistEmailPlaceholder" }}">
+        <button type="submit" class="wl-btn" data-wl-submit data-label-busy="{{ T "waitlistSubmitting" }}">{{ T "waitlistSubmit" }}</button>
+      </div>
+      <p class="wl-note" data-wl-msg role="status" aria-live="polite">{{ T "waitlistPrivacy" }}</p>
+      <p class="wl-error" data-wl-error hidden data-msg-invalid="{{ T "waitlistInvalid" }}" data-msg-failed="{{ T "waitlistError" }}"></p>
+    </form>
+  </div>
+
+  <div class="wl-step" data-wl-step="done" hidden>
+    <h2 class="wl-title" tabindex="-1">{{ T "waitlistThanksTitle" }}</h2>
+    <p class="wl-body">{{ T "waitlistThanks" }}</p>
+  </div>
+</section>
+
+<style>
+  .wl-card{--wl-accent:hsl(var(--primary-hue,212deg) var(--primary-saturation,100%) 45%);margin:2.5rem auto 1rem;max-width:42rem;padding:1.5rem 1.5rem 1.25rem;border:1px solid rgba(0,0,0,.1);border-radius:1rem;background:linear-gradient(180deg,rgba(0,0,0,.015),rgba(0,0,0,.035));text-align:left}
+  html.dark .wl-card{border-color:rgba(255,255,255,.12);background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.06))}
+  .wl-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.5rem}
+  .wl-badge{font-size:.75rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--wl-accent)}
+  .wl-price{font-size:1.5rem;font-weight:700;line-height:1}
+  .wl-price small{font-size:.8rem;font-weight:500;opacity:.65}
+  .wl-title{font-size:1.25rem;font-weight:700;margin:0 0 .5rem;outline:none}
+  .wl-body{margin:0 0 1rem;opacity:.85;line-height:1.55}
+  .wl-btn{cursor:pointer;border:0;border-radius:999px;padding:.65rem 1.4rem;font-weight:600;color:#fff;background:var(--wl-accent);transition:filter .15s}
+  .wl-btn:hover{filter:brightness(1.1)}
+  .wl-btn:focus-visible,.wl-input:focus-visible{outline:2px solid var(--wl-accent);outline-offset:2px}
+  .wl-btn[disabled]{opacity:.6;cursor:progress}
+  .wl-label{display:block;font-size:.85rem;font-weight:600;margin-bottom:.35rem}
+  .wl-row{display:flex;flex-wrap:wrap;gap:.5rem}
+  .wl-input{flex:1 1 14rem;min-width:0;padding:.6rem .9rem;border-radius:999px;border:1px solid rgba(0,0,0,.2);background:#fff;color:inherit}
+  html.dark .wl-input{background:#1a1a1a;border-color:rgba(255,255,255,.2)}
+  .wl-note{font-size:.8rem;opacity:.65;margin:.6rem 0 0}
+  .wl-error{font-size:.85rem;color:#c0362c;margin:.4rem 0 0}
+  html.dark .wl-error{color:#ff8a80}
+</style>
+
+<script>
+(function () {
+  var root = document.currentScript && document.currentScript.previousElementSibling.previousElementSibling;
+  if (!root || !root.hasAttribute('data-wl')) return;
+  var props = { placement: root.dataset.wlPlacement, lang: root.dataset.wlLang };
+  var action = root.dataset.wlAction || '';
+  function track(name) { if (window.umami && umami.track) umami.track(name, props); }
+  function show(step) {
+    root.querySelectorAll('[data-wl-step]').forEach(function (el) { el.hidden = el.dataset.wlStep !== step; });
+    var h = root.querySelector('[data-wl-step="' + step + '"] .wl-title');
+    if (h && step !== 'offer') h.focus();
+  }
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) { track('waitlist-cta-view'); io.disconnect(); }
+    }, { threshold: 0.5 });
+    io.observe(root);
+  }
+
+  root.querySelector('[data-wl-buy]').addEventListener('click', function () {
+    show('reveal');
+    var input = root.querySelector('input[type="email"]');
+    if (input) setTimeout(function () { input.focus(); }, 50);
+  });
+
+  var form = root.querySelector('[data-wl-form]');
+  var err = root.querySelector('[data-wl-error]');
+  var btn = root.querySelector('[data-wl-submit]');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var input = form.querySelector('input[type="email"]');
+    err.hidden = true;
+    if (!input.value || !input.checkValidity()) {
+      err.textContent = err.dataset.msgInvalid; err.hidden = false; input.focus(); return;
+    }
+    var label = btn.textContent;
+    btn.disabled = true; btn.textContent = btn.dataset.labelBusy;
+    var done = function () { track('waitlist-submit'); show('done'); };
+    if (!action) { console.warn('[waitlist] params.waitlist.kitFormAction is not set; faking success.'); done(); return; }
+    // Kit's form endpoint does not reliably send CORS headers, so post
+    // opaquely: the request still reaches Kit, we just can't read the reply.
+    // Kit de-duplicates subscribers by email, so a retry is harmless.
+    fetch(action, { method: 'POST', body: new FormData(form), mode: 'no-cors' })
+      .then(done)
+      .catch(function () {
+        btn.disabled = false; btn.textContent = label;
+        err.textContent = err.dataset.msgFailed; err.hidden = false;
+      });
+  });
+})();
+</script>
+{{- end -}}

@@ -8,3 +8,21 @@ copyright: >
 
 studySections: "Учебные разделы"
 about: "О проекте"
+
+# Лист ожидания (layouts/_partials/waitlist-cta.html).
+waitlistBadge: "Скоро"
+waitlistTitle: "Полный пробный экзамен на время"
+waitlistBody: "60 сценарных вопросов за 120 минут: 4 из 6 официальных сценариев, вес доменов как на настоящем экзамене. Вы получите итоговый балл, разбор каждого ответа и список тем, которые стоит повторить."
+waitlistPriceNote: "разово"
+waitlistButton: "Получить за {{ .Price }}"
+waitlistRevealTitle: "Спасибо! Пока это недоступно."
+waitlistRevealBody: "Мы ещё готовим экзамен на время, поэтому никаких списаний не будет. Запишитесь в лист ожидания, и мы напишем вам, как только он откроется."
+waitlistEmailLabel: "Электронная почта"
+waitlistEmailPlaceholder: "you@example.com"
+waitlistSubmit: "Записаться в лист ожидания"
+waitlistSubmitting: "Отправляем…"
+waitlistPrivacy: "Напишем только о пробном экзамене. Отписаться можно в любой момент."
+waitlistInvalid: "Введите корректный адрес электронной почты."
+waitlistError: "Что-то пошло не так. Попробуйте ещё раз."
+waitlistThanksTitle: "Вы в списке."
+waitlistThanks: "Мы напишем, когда откроется экзамен на время. Проверьте почту: возможно, нужно будет подтвердить адрес."

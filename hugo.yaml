@@ -141,5 +141,16 @@ params:
       index: content
       tokenize: forward
 
+  # Fake-door demand test for a paid timed mock exam (see
+  # layouts/_partials/waitlist-cta.html). Emails go to a Kit form.
+  # kitFormAction: in Kit, open the form -> Publish/Embed -> HTML, and copy
+  # the <form action="..."> URL, e.g.
+  #   https://app.kit.com/forms/1234567/subscriptions
+  # While it is empty, production builds hide the card entirely.
+  waitlist:
+    enable: true
+    price: "$5"
+    kitFormAction: "https://app.kit.com/forms/10258246/subscriptions"
+
 # Footer copyright is overridden via the `copyright` i18n string in
 # i18n/en.yaml — Hextra reads it from there, not from a top-level config key.

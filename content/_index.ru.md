@@ -31,6 +31,8 @@ toc: false
   <a href="/ru/" class="hx:inline-flex hx:items-center hx:px-4 hx:py-1.5 hx:rounded-full hx:bg-neutral-900 hx:text-white hx:dark:bg-white hx:dark:text-neutral-900 hx:font-semibold hx:no-underline hx:transition hx:hover:opacity-90">Русский</a>
 </div>
 
+{{< waitlist-cta placement="home" >}}
+
 <div class="hx:mt-6"></div>
 
 ## Что это за репозиторий

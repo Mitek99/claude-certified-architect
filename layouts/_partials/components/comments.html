@@ -1,0 +1,24 @@
+{{/* Local override of Hextra's components/comments.html.
+
+     Upstream body is unchanged (first block). We hook in here because it
+     is the only partial Hextra renders after the content on docs pages in
+     every version we deploy (Netlify pulls hextra@latest), so the
+     waitlist card lands at the end of each study section without editing
+     the section files, which Claude also reads in Mock Exam Mode.
+
+     Keep the first block in sync with upstream on upgrades. */}}
+{{- $enableComments := site.Params.comments.enable | default false -}}
+
+{{ if not (eq .Params.comments nil) }}
+  {{ $enableComments = .Params.comments }}
+{{ end }}
+
+{{- if $enableComments -}}
+  {{- if eq site.Params.comments.type "giscus" -}}
+    {{ partial "components/giscus.html" . }}
+  {{- end -}}
+{{- end -}}
+
+{{- if eq .Section "docs" -}}
+  {{ partial "waitlist-cta.html" (dict "page" . "placement" "docs") }}
+{{- end -}}
